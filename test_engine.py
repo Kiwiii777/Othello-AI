@@ -1,0 +1,16 @@
+from model import OthelloModel
+from agent import MinimaxAgent
+
+game = OthelloModel()
+print("Initial Black valid moves:", game.get_valid_moves('B'))
+# Expected: [(2, 3), (3, 2), (4, 5), (5, 4)]
+
+ai = MinimaxAgent(player='B', depth=3)
+best_move = ai.get_move(game)
+print("AI chosen opening move:", best_move)
+print("Nodes evaluated:", ai.nodes_evaluated)
+
+game.make_move(best_move[0], best_move[1], 'B')
+print("Board after 1 move:")
+for row in game.grid:
+    print(" ".join(str(cell) for cell in row))
